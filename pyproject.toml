@@ -1,0 +1,37 @@
+[project]
+name = "job-search-server"
+version = "0.1.0"
+description = "Local MCP server for job searching, SQLite search session tracking, PDF resume parsing, and career analysis prompts."
+requires-python = ">=3.11"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "httpx>=0.29.0",
+    "mcp[cli]>=2.3.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pymupdf4llm>=2.2",
+    "sqlalchemy[asyncio]>=2.1.9",
+]
+
+[project.scripts]
+job-search-server = "job_search_server.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_search_server"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]
